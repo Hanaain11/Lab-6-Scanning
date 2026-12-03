@@ -173,7 +173,7 @@ https://tinyurl.com/yr5zprz4
 
 The URL redirected to a Google Docs document containing a Pigpen-style cipher.
 
-Extracted Flag: [PENDING DECODE]
+Extracted Flag: EXMACHINAAVA
 
 ⸻
 
@@ -246,9 +246,9 @@ The Nessus report identified a potential Ghostcat vulnerability.
 Vulnerability Details
 
 Item	Finding
-Port	8009 (To verify)
-Protocol	AJP over TCP (To verify)
-CVSS	9.8 Critical (To verify)
+Port	8009
+Protocol	AJP over TCP
+CVSS	9.8 Critical
 CVE	CVE-2020-1938
 Public Exploit	Exploit-DB 48143
 Metasploit Module	auxiliary/admin/http/tomcat_ghostcat
