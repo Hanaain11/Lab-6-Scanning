@@ -1,3 +1,10 @@
+## STUDENT INFORMATION
+
+**Name:** Nur Ain Hana Binti Jamaludin  
+**Class:** L01-B03
+**Course:** Vulnerability Analysis IKB21403
+**Lab:** Lab 6 – Scanning  
+
 ## LAB A: NMAP SCANNING
 
 ### A1. Introduction
