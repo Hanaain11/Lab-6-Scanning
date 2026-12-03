@@ -161,8 +161,6 @@ A5. Conclusion for Lab A
 
 Nmap successfully identified open ports and services on both localhost and scanme.nmap.org. Different scan options provided different levels of information. Service detection helped identify software versions, while aggressive scanning provided additional details about the target. These findings demonstrate how Nmap can be used during the initial stage of vulnerability assessment.
 
-⸻
-
 LAB B: METASPLOIT PORT SCANNING
 
 B1. Introduction
@@ -232,8 +230,6 @@ B4. Comparison Between SYN and TCP Scanning
 B5. Conclusion for Lab B
 
 The Metasploit TCP scanner successfully detected port 8000 as open, while the SYN scanner did not report the open port. Different scanning techniques may produce different results depending on the network environment and packet handling. Using more than one scanning method can help verify findings.
-
-⸻
 
 LAB C: NETWORK SCANNING ANALYSIS
 
@@ -455,8 +451,6 @@ Recommended Remediation
 Conclusion:
 
 The Nessus report identified the Ghostcat vulnerability on port 8009 with a CVSS v3 score of 9.8 (Critical). The vulnerability could allow unauthenticated remote attackers to read sensitive files and potentially achieve remote code execution under certain conditions. Upgrading Apache Tomcat and securing or disabling the AJP connector are recommended to reduce the risk.
-
-⸻
 
 OVERALL CONCLUSION
 
