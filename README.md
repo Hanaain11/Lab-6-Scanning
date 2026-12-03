@@ -1,12 +1,12 @@
-LAB A: NMAP SCANNING
+## LAB A: NMAP SCANNING
 
-A1. Introduction
+### A1. Introduction
 
 Nmap (Network Mapper) is a network scanning tool used to discover hosts, open ports, services and operating systems on a network.
 
 In this lab, Nmap was used to scan a local Python HTTP server and the target scanme.nmap.org. Different scanning options were used to identify open ports and gather service information.
 
-A2. Scanning the Localhost
+### A2. Scanning the Localhost
 
 Step 1: Start the Python HTTP Server
 
@@ -76,7 +76,7 @@ Explanation:
 
 The TCP connect scan successfully identified port 8000 as open. This scan completes a TCP connection with the target instead of using a SYN-only scanning method.
 
-A3. Comparison of Nmap Scan Options
+### A3. Comparison of Nmap Scan Options
 
 | Scan Option | Purpose |
 |---|---|
@@ -84,7 +84,7 @@ A3. Comparison of Nmap Scan Options
 | `-v` | Displays detailed scanning progress |
 | `-sT` | Performs a full TCP connection scan |
 
-A4. Scanning the Target: scanme.nmap.org
+### A4. Scanning the Target: scanme.nmap.org
 
 The second target used in this lab was:
 
@@ -157,13 +157,13 @@ The operating system guesses included AT&T BGW210, VirtualBox Slirp and QEMU. Th
 
 The detected OpenSSH version is relatively old. The DSA 1024-bit host key is also weaker than modern recommended key sizes.
 
-A5. Conclusion for Lab A
+### A5. Conclusion for Lab A
 
 Nmap successfully identified open ports and services on both localhost and scanme.nmap.org. Different scan options provided different levels of information. Service detection helped identify software versions, while aggressive scanning provided additional details about the target. These findings demonstrate how Nmap can be used during the initial stage of vulnerability assessment.
 
-LAB B: METASPLOIT PORT SCANNING
+## LAB B: METASPLOIT PORT SCANNING
 
-B1. Introduction
+### B1. Introduction
 
 Metasploit Framework is a penetration testing platform that provides modules for security testing. In this lab, two Metasploit port scanning modules were used to scan the local machine on port 8000:
 
@@ -176,7 +176,7 @@ RHOSTS: 127.0.0.1
 PORTS: 8000
 THREADS: 20
 
-B2. SYN Port Scan
+### B2. SYN Port Scan
 
 The SYN scanner module was selected:
 
@@ -198,7 +198,7 @@ Explanation:
 
 The SYN scanner uses TCP SYN packets to check whether ports are open. However, the scan did not successfully report the open port in this environment. One possible reason is how raw packets are handled on the loopback interface.
 
-B3. TCP Port Scan
+### B3. TCP Port Scan
 
 The TCP scanner module was selected:
 
@@ -218,7 +218,7 @@ Explanation:
 
 The TCP scanner successfully identified port 8000 as open. This confirmed that the Python HTTP server was listening on the specified port.
 
-B4. Comparison Between SYN and TCP Scanning
+### B4. Comparison Between SYN and TCP Scanning
 
 | Feature | SYN Scanner | TCP Scanner |
 |---|---|---|
@@ -227,13 +227,13 @@ B4. Comparison Between SYN and TCP Scanning
 | Result in this lab | Did not report the open port | `127.0.0.1:8000 - TCP OPEN` |
 | Observation | Raw packet capture is unreliable on loopback | Works through the normal network stack |
 
-B5. Conclusion for Lab B
+### B5. Conclusion for Lab B
 
 The Metasploit TCP scanner successfully detected port 8000 as open, while the SYN scanner did not report the open port. Different scanning techniques may produce different results depending on the network environment and packet handling. Using more than one scanning method can help verify findings.
 
-LAB C: NETWORK SCANNING ANALYSIS
+## LAB C: NETWORK SCANNING ANALYSIS
 
-C1. Question 1 – Analysis of packet1.pcap
+### C1. Question 1 – Analysis of packet1.pcap
 
 The file packet1.pcap was analysed using packet analysis tools.
 
@@ -256,7 +256,7 @@ Explanation:
 
 The packet data was extracted from frame 37 and decoded from hexadecimal and Base64 format to reveal the flag.
 
-C2. Question 2 – Analysis of packet2.pcap
+### C2. Question 2 – Analysis of packet2.pcap
 
 The file packet2.pcap was analysed to identify relevant network traffic and hidden information.
 
@@ -283,7 +283,7 @@ EXMACHINAAVA
 
 The decoded flag reads as “EX MACHINA AVA”, referring to Ava, the AI character from the film Ex Machina.
 
-C3. Question 3 – Nmap Scan Interpretation
+### C3. Question 3 – Nmap Scan Interpretation
 
 The Nmap scan results were analysed to identify services, possible vulnerabilities and security risks.
 
@@ -343,7 +343,7 @@ Conclusion:
 
 The Nmap results showed that exposed services can introduce different security risks. Identifying open ports and service versions is an important first step in vulnerability assessment. Systems should be patched and unnecessary services should be disabled to reduce the attack surface.
 
-C4. Question 4 – TTL Analysis
+### C4. Question 4 – TTL Analysis
 
 The Time To Live (TTL) value was examined to identify possible operating system types.
 
@@ -389,7 +389,7 @@ Conclusion:
 
 TTL values can provide clues about the operating system or device type. However, TTL identification is not always accurate because network devices, routing and system configurations can change the observed TTL value.
 
-C5. Question 5 – Nessus Vulnerability Analysis: Ghostcat
+### C5. Question 5 – Nessus Vulnerability Analysis: Ghostcat
 
 The Nessus scan report Network_Scan.nessus was analysed to identify vulnerabilities affecting the target system.
 
@@ -448,11 +448,11 @@ Recommended Remediation
 4. Restrict access to TCP port 8009 using firewall rules.
 5. Perform another vulnerability scan after applying the remediation.
 
-Conclusion:
+## Conclusion:
 
 The Nessus report identified the Ghostcat vulnerability on port 8009 with a CVSS v3 score of 9.8 (Critical). The vulnerability could allow unauthenticated remote attackers to read sensitive files and potentially achieve remote code execution under certain conditions. Upgrading Apache Tomcat and securing or disabling the AJP connector are recommended to reduce the risk.
 
-OVERALL CONCLUSION
+## OVERALL CONCLUSION
 
 This lab provided practical experience in network scanning and vulnerability analysis using Nmap, Metasploit, packet capture analysis and Nessus.
 
